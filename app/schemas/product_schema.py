@@ -3,6 +3,7 @@
 # Pydantic models used for API request and response
 
 from pydantic import BaseModel, Field
+from pydantic import ConfigDict
 
 class ProductCreate(BaseModel):
 
@@ -24,9 +25,20 @@ class ProductCreate(BaseModel):
         ...,
         gt = 0
     )
+    quantity: int = Field(
+        ...,
+        ge = 0
+    )
 
     supplier_id: int
 
+class ProductUpdate(BaseModel):
+    # Schema used when updating a product
+    product_name: str
+    category: str
+    price: float
+    quantity: int
+    supplier_id: int
 
 class ProductResponse(BaseModel):
     #Schema returned to the client
@@ -37,5 +49,6 @@ class ProductResponse(BaseModel):
     price: float
     supplier_id: int
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(
+        from_attributes=True
+    )

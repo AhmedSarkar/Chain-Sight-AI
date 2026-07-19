@@ -4,7 +4,7 @@
 
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column
-
+from typing import List
 from app.database.base import Base
 
 class Supplier(Base):

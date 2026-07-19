@@ -1,7 +1,10 @@
 from fastapi import FastAPI
 
 from app.config.settings import Settings
+
 from app.routers import supplier_router
+from app.routers import product_router
+from app.routers import warehouse_router
 
 app = FastAPI(
     title = Settings.APP_NAME,
@@ -11,6 +14,14 @@ app = FastAPI(
 
 app.include_router(
     supplier_router.router
+)
+
+app.include_router(
+    product_router.router
+)
+
+app.include_router(
+    warehouse_router.router
 )
 
 @app.get("/")
