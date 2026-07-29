@@ -9,7 +9,7 @@ from app.database.base import Base
 
 class Warehouse(Base):
 
-    __tablename__ = "warehouse"
+    __tablename__ = "warehouses"
 
     id: Mapped[int] = mapped_column(
         primary_key=True,
@@ -17,22 +17,22 @@ class Warehouse(Base):
     )
 
     warehouse_name: Mapped[str] = mapped_column(
-        String(100),
+        String(150),
         nullable=False
     )
 
     city: Mapped[str] = mapped_column(
-        String(100),
+        String(150),
         nullable=False
     )
 
     state: Mapped[str] = mapped_column(
-        String(100),
+        String(150),
         nullable=False
     )
 
     country: Mapped[str] = mapped_column(
-        String(100),
+        String(150),
         nullable=False
     )
 

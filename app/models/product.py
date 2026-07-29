@@ -21,7 +21,7 @@ class Product(Base):
     )
 
     category: Mapped[str] = mapped_column(
-        String(100),
+        String(150),
         nullable=False
     )
 

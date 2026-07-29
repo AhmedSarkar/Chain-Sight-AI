@@ -28,17 +28,17 @@ class Supplier(Base):
     )
 
     phone: Mapped[str] = mapped_column(
-        String(20),
+        String(150),
         nullable=False
     )
 
     city: Mapped[str] = mapped_column(
-        String(100),
+        String(150),
         nullable=False
     )
 
     
     country: Mapped[str] = mapped_column(
-        String(100),
+        String(150),
         nullable=False
     )

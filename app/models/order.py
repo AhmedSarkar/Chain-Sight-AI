@@ -23,6 +23,11 @@ class Order(Base):
         nullable=False
     )
 
+    warehouse_id: Mapped[int] = mapped_column(
+        ForeignKey("warehouses.id"),
+        nullable=False
+    )
+
    
     quantity: Mapped[int] = mapped_column(
         Integer,
@@ -30,8 +35,9 @@ class Order(Base):
     )
 
    
-    status: Mapped[str] = mapped_column(
-        String(30),
+    order_status: Mapped[str] = mapped_column(
+        String(150),
+        nullable=False,
         default="Pending"
     )
 
@@ -43,3 +49,4 @@ class Order(Base):
 
    
     product = relationship("Product")
+    warehouse = relationship("Warehouse")

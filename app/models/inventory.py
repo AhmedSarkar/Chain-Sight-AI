@@ -21,7 +21,7 @@ class Inventory(Base):
     )
 
     warehouse_id: Mapped[int] = mapped_column(
-        ForeignKey("warehouse.id")
+        ForeignKey("warehouses.id")
     )
 
     stock_quantity: Mapped[int] = mapped_column(

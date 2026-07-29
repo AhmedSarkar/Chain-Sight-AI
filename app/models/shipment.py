@@ -2,6 +2,7 @@
 
 # tracks shipments for customer orders
 
+from datetime import datetime
 from sqlalchemy import String, DateTime, ForeignKey, func
 
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -21,27 +22,28 @@ class Shipment(Base):
         nullable=False
     )
 
-   
-    shipment_status: Mapped[str] = mapped_column(
-        String(50),
-        default="Preparing"
+    tracking_number: Mapped[str] = mapped_column(
+        String(150),
+        unique=True,
+        nullable=False
     )
-
-    
-    courier_name: Mapped[str] = mapped_column(
-        String(100),
+    carrier: Mapped[str] = mapped_column(
+        String(150),
         nullable=False
     )
 
-    
-    tracking_number: Mapped[str] = mapped_column(
-        String(100),
-        unique=True
+
+    shipment_status: Mapped[str] = mapped_column(
+        String(150),
+        default="Pending",
+        nullable=False
     )
 
-    dispatched_at: Mapped[DateTime] = mapped_column(
-        DateTime(timezone=True),
-        server_default=func.now()
+
+    shipment_date: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=datetime.utcnow
     )
+
 
     order = relationship("Order")
